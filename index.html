@@ -37,6 +37,7 @@
         <a href="#results">Results</a>
         <a href="#learning">What I learned</a>
         <a href="#status">Status</a>
+        <a href="https://github.com/mikaso67/molecular-identification-msms">Code</a>
         <a href="#credits">Credits</a>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false" hidden>
@@ -52,13 +53,13 @@
     <div id="top" class="hero">
       <p class="eyebrow">Enveda CASMI 2026 <span>/</span> Molecular identification</p>
       <h1>From mass spectra<br>to molecular <span>structure.</span></h1>
-      <p class="hero-lead">I rank molecular structures from MS/MS spectra. I explore library search, machine learning, and the gap between validation and the leaderboard.</p>
+      <p class="hero-lead">I rank molecular structures from MS/MS spectra. I explore library search, machine learning, and the gap between validation and the leaderboard. The competition ended on December 14, 2026: final rank 2,397 of 7,275, private score 0.365.</p>
       <a class="text-link" href="#results">Explore the results <span aria-hidden="true">↗</span></a>
       <dl class="hero-facts">
-        <div><dt>Best reproduced public score</dt><dd>0.480 <span>MRR@25</span></dd></div>
+        <div><dt>Final private score</dt><dd>0.365 <span>rank 2,397 / 7,275</span></dd></div>
+        <div><dt>Best public score</dt><dd>0.509 <span>MRR@25</span></dd></div>
         <div><dt>Structures in my PubChem index</dt><dd>91 <span>million</span></dd></div>
-        <div><dt>Candidates per molecule</dt><dd>25 <span>ranked structures</span></dd></div>
-        <div><dt>Controlled submissions</dt><dd>70+</dd></div>
+                <div><dt>Controlled submissions</dt><dd>102</dd></div>
       </dl>
     </div>
 
@@ -83,7 +84,9 @@
         <ol class="timeline">
           <li><div class="step-number" aria-hidden="true">01</div><div><h3>I built the first pipeline</h3><p>I combined spectral library search with analog evidence. I indexed 91 million PubChem structures by mass and connectivity. I added a LightGBM reranker and a contrastive spectrum-to-structure model trained with hard negatives from the same mass window.</p><p>I retrained the public spectrum-to-structure model on the full training set, with 300 timsTOF molecules held out by structure. It ranks the true structure first among about 50 isomers for 84% of them, against 63% for the public model. It did not improve the public leaderboard, which taught me as much as the offline gain.</p><p class="outcome">Best public score from my own pipeline: <strong>0.283</strong>.</p></div></li>
           <li><div class="step-number" aria-hidden="true">02</div><div><h3>I integrated and extended an open-source pipeline</h3><p>I reproduced a community baseline at 0.451. I tested my contrastive signal, combined rankings from two public lineages, and evaluated later community extensions. I kept the authorship and asset licences explicit.</p><p class="outcome">The later <strong>0.479</strong> and <strong>0.480</strong> milestones reproduce community pipelines credited below.</p></div></li>
-          <li><div class="step-number" aria-hidden="true">03</div><div><h3>I added an external spectral library</h3><p>I built a compact library from newer GNPS, MassBank, and MSnLib releases. The organiser permits newer versions of the sources used in the training data. I use this library to look for reference spectra missing from the original snapshot.</p><p class="outcome">This extension is under evaluation. I do not assign it a score gain yet. <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750684">Organiser clarification</a>.</p></div></li>
+          <li><div class="step-number" aria-hidden="true">03</div><div><h3>I added an external spectral library</h3><p>I built a compact library from newer GNPS, MassBank, and MSnLib releases. The organiser permits newer versions of the sources used in the training data. I use this library to look for reference spectra missing from the original snapshot.</p><p class="outcome">Matched at rank 1 under a confidence gate, a community version of this stage took the public score from 0.480 to 0.487. My own wider library added 3,948 reference spectra and no public gain. <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750684">Organiser clarification</a>.</p></div></li>
+          <li><div class="step-number" aria-hidden="true">04</div><div><h3>I tested my own ideas on the best public base</h3><p>I trained a neural reranker that scores the spectrum against simulated fragments, extended the test-set spectral network in three ways, swapped ranks with a fragmentation simulator, and rebuilt a learned candidate ranker from public parts. Eight ideas in total. Each was compared with its base in one controlled submission.</p><p class="outcome">None beat its base on the public board. The reranker lost up to 0.014; the safest ideas were neutral.</p></div></li>
+          <li><div class="step-number" aria-hidden="true">05</div><div><h3>I followed the public frontier to the end</h3><p>I reproduced each new public state of the art bit for bit, with every third-party dataset frozen in a private copy: a test-set spectral network (0.492), natural-product filters (0.505) and 47.7 million virtual natural products (0.509).</p><p class="outcome">Final selection: <strong>0.509</strong> and <strong>0.505</strong> public. Private: <strong>0.365</strong>.</p></div></li>
         </ol>
       </div>
     </section>
@@ -91,22 +94,25 @@
     <section id="results" class="section" aria-labelledby="results-title">
       <div class="section-heading"><p class="eyebrow">03 / The evidence</p><h2 id="results-title">Results</h2></div>
       <div class="section-body">
-        <p class="lead">I track the public score as the pipeline evolves.</p>
-        <p>I show six selected milestones. I distinguish my own work from reproduced community pipelines. These public scores are provisional; I have no final private leaderboard result.</p>
+        <p class="lead">The public board rose to 0.509. The private board, on the other 69% of the test, returned 0.365.</p>
+        <p>I show six public milestones and the final private score. I distinguish my own work from reproduced community pipelines. About 3,000 teams finished on the same 0.509 public score, and that whole cluster fell to roughly 0.365 to 0.372 in private. The winner scored 0.509 private.</p>
         <figure class="score-chart">
           <div class="chart-heading"><h3>Public score progression</h3><span>MRR@25 · higher is better</span></div>
           <svg viewBox="0 0 660 285" role="img" aria-labelledby="chart-title chart-description">
-            <title id="chart-title">Six public score milestones</title>
-            <desc id="chart-description">Scores rise from 0.187 to 0.283, 0.451, 0.468, 0.479, and 0.480. The horizontal axis lists milestones 1 through 6 in submission order, not elapsed time. Exact scores and methods are in the table below.</desc>
+            <title id="chart-title">Six public score milestones and the final private score</title>
+            <desc id="chart-description">Public scores rise from 0.187 to 0.283, 0.451, 0.480, 0.492 and 0.509. The final private score of the last milestone is 0.365. The horizontal axis lists milestones 1 through 6 in submission order, not elapsed time. Exact scores and methods are in the table below.</desc>
             <g class="grid-lines"><path d="M55 235H625 M55 195H625 M55 155H625 M55 115H625 M55 75H625 M55 35H625"/></g>
             <g class="axis-labels" text-anchor="end"><text x="43" y="239">0.0</text><text x="43" y="199">0.1</text><text x="43" y="159">0.2</text><text x="43" y="119">0.3</text><text x="43" y="79">0.4</text><text x="43" y="39">0.5</text></g>
-            <path class="chart-area" d="M75 160.2 180 121.8 285 54.6 390 47.8 495 43.4 600 43 600 235 75 235Z"/>
-            <path class="chart-line" d="M75 160.2 180 121.8 285 54.6 390 47.8 495 43.4 600 43"/>
-            <g class="chart-dots"><circle cx="75" cy="160.2" r="5"/><circle cx="180" cy="121.8" r="5"/><circle cx="285" cy="54.6" r="5"/><circle cx="390" cy="47.8" r="5"/><circle cx="495" cy="43.4" r="5"/><circle cx="600" cy="43" r="5"/></g>
-            <g class="score-labels"><text x="75" y="144" text-anchor="middle">0.187</text><text x="180" y="105" text-anchor="middle">0.283</text><text x="600" y="24" text-anchor="middle">0.480</text></g>
+            <path class="chart-area" d="M75 160.2 180 121.8 285 54.6 390 43.0 495 38.2 600 31.4 600 235 75 235Z"/>
+            <path class="chart-line" d="M75 160.2 180 121.8 285 54.6 390 43.0 495 38.2 600 31.4"/>
+            <path d="M600 31.4 V89.0" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <g class="chart-dots"><circle cx="75" cy="160.2" r="5"/><circle cx="180" cy="121.8" r="5"/><circle cx="285" cy="54.6" r="5"/><circle cx="390" cy="43.0" r="5"/><circle cx="495" cy="38.2" r="5"/><circle cx="600" cy="31.4" r="5"/></g>
+            <rect x="594" y="83.0" width="12" height="12" fill="var(--muted)"/>
+            <g class="score-labels"><text x="75" y="144" text-anchor="middle">0.187</text><text x="180" y="105" text-anchor="middle">0.283</text><text x="600" y="22" text-anchor="middle">0.509</text></g>
+            <text x="585" y="93.0" text-anchor="end" fill="var(--muted)" font-size="13" font-weight="650">0.365 private</text>
             <g class="axis-labels" text-anchor="middle"><text x="75" y="258">1</text><text x="180" y="258">2</text><text x="285" y="258">3</text><text x="390" y="258">4</text><text x="495" y="258">5</text><text x="600" y="258">6</text></g>
           </svg>
-          <figcaption>I plot milestones in submission order. I use a zero baseline and a 0.5 upper bound to show the later plateau.</figcaption>
+          <figcaption>I plot public milestones in submission order, with a zero baseline. The grey square is the private score of milestone 6 on the other 69% of the test.</figcaption>
         </figure>
         <table class="results-table">
           <caption>Public leaderboard milestones</caption>
@@ -115,9 +121,10 @@
             <tr><td>01</td><th scope="row">My library-search baseline</th><td>0.187</td></tr>
             <tr><td>02</td><th scope="row">My full pipeline with contrastive ranking</th><td>0.283</td></tr>
             <tr><td>03</td><th scope="row">Reproduced community baseline</th><td>0.451</td></tr>
-            <tr><td>04</td><th scope="row">My fusion of two community lineages</th><td>0.468</td></tr>
-            <tr><td>05</td><th scope="row">Reproduced community MIDX pipeline</th><td>0.479</td></tr>
-            <tr class="best"><td>06</td><th scope="row">Reproduced community neural ensemble</th><td>0.480</td></tr>
+            <tr><td>04</td><th scope="row">Reproduced community neural ensemble</th><td>0.480</td></tr>
+            <tr><td>05</td><th scope="row">Reproduced test-set spectral network</th><td>0.492</td></tr>
+            <tr><td>06</td><th scope="row">Reproduced virtual natural products pipeline (final selection)</th><td>0.509</td></tr>
+            <tr class="best"><td>06</td><th scope="row">Same submission, private leaderboard (final)</th><td>0.365</td></tr>
           </tbody>
         </table>
       </div>
@@ -132,6 +139,7 @@
         <article><h3>I audit pretrained models too</h3><p>I found that a clean split in my own code did not guarantee clean model features. Some community components were trained on the full competition training set. My held-out molecules could therefore already be known to those models. I also suspected prior exposure in third-party simulators; that explanation remained a hypothesis.</p></article>
         <article><h3>I check which molecules my validation represents</h3><p>I initially relied on well-documented natural products. I inferred from targeted submissions that class 2 included more PubChem-only structures than my validation did. A rule that helped offline lost 0.057 on the public board when it demoted those candidates.</p></article>
         <article><h3>I test whether offline gains transfer</h3><p>I rebuilt an evaluation with models that had not seen the held-out molecules. I also removed the correct structure's training-set status in the class 2 simulation. Neither change made learned reranking gains transfer reliably. The revised benchmark still predicted gains near 0.05 for two rerankers that lost about 0.08 on the public board.</p><p>I cannot attribute the whole gap to model exposure. I treat distribution mismatch as unresolved, and public leaderboard feedback as provisional evidence.</p></article>
+        <article><h3>I treat a 125-molecule public board as one noisy fold</h3><p>The public split covered about 125 molecules, where one molecule moving from rank 2 to rank 1 is worth 0.004. The public frontier from 0.480 to 0.509 was largely tuned on those molecules, and the private board took 0.14 back from the whole cluster that followed it, me included. I let that board arbitrate every decision because I had no offline split that matched the test. Building that split first is what I would change.</p></article>
         <article><h3>I reproduce a score before adopting it</h3><p>I reran a public pipeline advertised at 0.481. My unchanged control scored 0.469. I could not establish the cause; input or output versions were a possible explanation. I kept 0.480 as my best reproduced score.</p></article>
       </div>
     </section>
@@ -139,8 +147,8 @@
     <section id="status" class="section" aria-labelledby="status-title">
       <div class="section-heading"><p class="eyebrow">05 / In progress</p><h2 id="status-title">Status</h2></div>
       <div class="section-body">
-        <div class="status-panel"><p class="small-label">Competition ongoing</p><p class="release-note">Code will be published after the competition ends (December 14, 2026).</p><p>I continue evaluating the external library. I will document the final result and the release terms for each component.</p></div>
-        <p class="updated">Project snapshot: November 5, 2026. <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra">Competition on Kaggle</a>.</p>
+        <div class="status-panel"><p class="small-label">Competition completed</p><p class="release-note">Final rank 2,397 of 7,275, private score 0.365.</p><p>The code of this repository is my own: library, notebooks, research scripts and tests. The kernels that assemble community pipelines are not published, since they derive from third-party notebooks. The full analysis is in <a href="https://github.com/mikaso67/molecular-identification-msms/blob/main/notebooks/10_critical_analysis.ipynb">notebook 10</a>.</p></div>
+        <p class="updated">Final update: December 18, 2026. <a href="https://github.com/mikaso67/molecular-identification-msms">Code on GitHub</a> · <a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra">Competition on Kaggle</a>.</p>
       </div>
     </section>
 
@@ -156,6 +164,7 @@
           <li><a href="https://www.kaggle.com/code/ahmedberatozer/casmi26-v22-n1-challenger">Ahmed Berat Özer</a> and <a href="https://www.kaggle.com/code/prvsiyan/analog-propagation-casmi-2026-baseline">prvsiyan</a>: the challenger and earlier retrieval/ranking foundations. Notebook code: Apache-2.0; separate modules and assets have their own terms.</li>
           <li><a href="https://www.kaggle.com/code/romantamrazov/casmi-2026-spectral-parallax">Roman Tamrazov</a>: Spectral Parallax, an upstream pipeline for later milestones. Apache-2.0.</li>
           <li><a href="https://www.kaggle.com/code/baidalinadilzhan/casmi26-midx-exact-dedup-fill-0-479">Baidalin Adilzhan</a>: MIDX, exact deduplication, and candidate filling at 0.479. Apache-2.0.</li>
+          <li><a href="https://www.kaggle.com/code/alexchilton/casmi26-lb-0-484-peaks-to-structures-extlib">alex chilton</a> (external library stage), <a href="https://www.kaggle.com/code/rogersjohnson/casmi26-l4-lam035">Rogers Johnson</a> (test-set network, 0.492), <a href="https://www.kaggle.com/code/kozykappa/casmi26-lb-0-505">kozykappa</a> (natural-product filters, 0.505) and <a href="https://www.kaggle.com/code/ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products">Ishan Karnick</a> (virtual natural products, 0.509): the later public milestones I reproduced. Apache-2.0 notebooks; data and weights keep their own terms.</li>
           <li><a href="https://www.kaggle.com/code/alexchilton/casmi26-lb-0-480-neural-ensemble">alex chilton</a> and <a href="https://www.kaggle.com/code/bgunshui/casmi26-scorer-train-public">bgunshui</a>: the reproduced 0.480 neural ensemble and public training notebook. Ensemble notebook: Apache-2.0. I retain separate data and model terms.</li>
         </ul>
         <h3 class="credit-heading">Data, models, and libraries</h3>
